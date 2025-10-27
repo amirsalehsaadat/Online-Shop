@@ -1,5 +1,6 @@
-package com.Amir.onlineshop.ui.Screen
+package com.Amir.onlineshop.ui.Screen.authScreens
 
+import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -20,6 +21,8 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -27,30 +30,35 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
-import androidx.compose.ui.tooling.preview.Devices.PHONE
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.navigation.NavController
 import com.Amir.onlineshop.R
+import com.Amir.onlineshop.navigation.Screens
 import com.Amir.onlineshop.ui.theme.button
 import com.Amir.onlineshop.ui.theme.core
 import com.Amir.onlineshop.ui.theme.iranSans
+import com.Amir.onlineshop.viewModel.LoginViewModel
 
-@Preview(
-    showBackground = true, device = PHONE,
-    showSystemUi = true
-)
+
 @Composable
-fun loginScreen() {
+fun loginScreen(
+    viewModel: LoginViewModel = hiltViewModel(), navController: NavController
+) {
     Box(modifier = Modifier.fillMaxSize())
     {
         var email by remember { mutableStateOf("") }
         var password by remember { mutableStateOf("") }
+        val context = LocalContext.current
+        val login by viewModel.stateLogin.collectAsState()
+        val message = viewModel.loginMessage
         Column(
             Modifier
                 .fillMaxSize()
@@ -198,7 +206,7 @@ fun loginScreen() {
                             brush = button
                         )
                         .padding(horizontal = 10.dp),
-                    onClick = {}
+                    onClick = { viewModel.login(email, password) }
                 ) {
                     Text(
                         "ورود", fontSize = 20.sp, fontWeight = FontWeight.Bold
@@ -211,7 +219,7 @@ fun loginScreen() {
                         shape = RoundedCornerShape(10.dp),
                         brush = button
                     ),
-                    onClick = {}
+                    onClick = { navController.popBackStack() }
                 ) {
                     Text(
                         "بازگشت", fontSize = 20.sp, fontWeight = FontWeight.Bold
@@ -224,7 +232,27 @@ fun loginScreen() {
 
         mainCanvas()
 
+        LaunchedEffect(Unit) {
+            message.collect {
+                Toast.makeText(
+                    context,
+                    it,
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        }
+
+        if (login) {
+            navController.navigate(Screens.Main.route)
+            {
+                popUpTo(Screens.Splash.route) {
+                    inclusive = true
+                }
+            }
+            viewModel.onLoginSuccess()
+
+        }
+
+
     }
-
-
 }

@@ -1,6 +1,5 @@
-package com.Amir.onlineshop.ui.Screen
+package com.Amir.onlineshop.ui.Screen.authScreens
 
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -18,22 +17,20 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Devices.PHONE
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
 import com.Amir.onlineshop.R
+import com.Amir.onlineshop.navigation.Screens
 import com.Amir.onlineshop.ui.theme.button
-import com.Amir.onlineshop.ui.theme.circle
 import com.Amir.onlineshop.ui.theme.core
 
 
 @Composable
-fun authScreen() {
+fun authScreen(navController: NavController) {
     Box(modifier = Modifier.fillMaxSize())
     {
         Column(
@@ -65,7 +62,7 @@ fun authScreen() {
                     shape = RoundedCornerShape(10.dp),
                     brush = button
                 ),
-                onClick = {}
+                onClick = { navController.navigate(Screens.Register.route)}
             ) {
                 Text("ثبت نام", fontSize = 26.sp
                 , fontWeight = FontWeight.Bold)
@@ -78,13 +75,13 @@ fun authScreen() {
                     shape = RoundedCornerShape(10.dp),
                     brush = button
                 ).padding(horizontal = 10.dp),
-                onClick = {}
+                onClick = {navController.navigate(Screens.Login.route)}
             ) {
                 Text("ورود", fontSize = 26.sp
                     , fontWeight = FontWeight.Bold)
             }
         }
 
-       mainCanvas()
+        mainCanvas()
     }
 }

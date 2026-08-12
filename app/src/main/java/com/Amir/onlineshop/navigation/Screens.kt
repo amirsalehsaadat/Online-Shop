@@ -6,6 +6,8 @@ sealed class Screens(val route: String) {
     object Main: Screens("main")
     object Register: Screens("register")
     object Splash: Screens("splash")
+    object ProfileMain: Screens("profileMain")
+    object ProfileEdit: Screens("ProfileEdit")
 
     fun routeWithArgs(vararg args: String)=
         buildString {

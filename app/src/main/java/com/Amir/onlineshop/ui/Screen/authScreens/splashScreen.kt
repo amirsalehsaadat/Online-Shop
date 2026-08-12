@@ -72,9 +72,11 @@ fun splashScreen(
 
         mainCanvas()
         LaunchedEffect(Unit) {
-           viewModel.splashDelay()
+            viewModel.splashDelay()
             if (viewModel.isLoggedIn.value)
-                navController.navigate(Screens.Main.route)
+                navController.navigate(Screens.Main.route) {
+                    popUpTo(Screens.Splash.route) { inclusive = true }
+                }
             else
                 navController.navigate(Screens.Auth.route)
         }

@@ -97,7 +97,7 @@ fun registerScreen( viewModel: LoginViewModel = hiltViewModel()
             Spacer(modifier = Modifier.height(20.dp))
 
             Text(
-                ": ایمیل ", fontSize = 20.sp,
+                ": نام کاربری ", fontSize = 20.sp,
                 modifier = Modifier
                     .padding(horizontal = 16.dp)
                     .fillMaxWidth(),
@@ -114,7 +114,7 @@ fun registerScreen( viewModel: LoginViewModel = hiltViewModel()
                 onValueChange = { email = it },
                 placeholder = {
                     Text(
-                        "ایمیل خود را وارد کنید:",
+                        "نام کاربری خود را وارد کنید:",
                         textAlign = TextAlign.Right,
                         style = TextStyle(textDirection = TextDirection.Rtl),
                         modifier = Modifier.fillMaxWidth(),

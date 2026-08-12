@@ -19,3 +19,10 @@ val button = Brush.linearGradient( listOf(
     Color(0XffFE593E),
     Color(0xffE02508)
 ))
+
+val mainOrange=Color(0xFFFF5722)
+
+val box = Brush.linearGradient( listOf(
+    Color(0XffE32A0D),
+    Color(0xffFD937F)
+))

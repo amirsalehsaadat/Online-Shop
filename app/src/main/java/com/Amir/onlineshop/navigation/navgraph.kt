@@ -9,9 +9,11 @@ import com.Amir.onlineshop.ui.Screen.authScreens.loginScreen
 import com.Amir.onlineshop.ui.Screen.mainScreen
 import com.Amir.onlineshop.ui.Screen.authScreens.registerScreen
 import com.Amir.onlineshop.ui.Screen.authScreens.splashScreen
+import com.Amir.onlineshop.ui.Screen.profileScreen.profileEdit
+import com.Amir.onlineshop.ui.Screen.profileScreen.profileMain
 
 @Composable
-fun setupNavigation(){
+fun setupNavigation() {
     val navController = rememberNavController()
 
     NavHost(navController, startDestination = Screens.Splash.route)
@@ -33,7 +35,15 @@ fun setupNavigation(){
         }
 
         composable(route = Screens.Main.route) {
-            mainScreen()
+            mainScreen(navController = navController)
+        }
+
+        composable(route = Screens.ProfileMain.route) {
+            profileMain(navController = navController)
+        }
+
+        composable(route = Screens.ProfileEdit.route) {
+            profileEdit(navController = navController)
         }
     }
 }
